@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lidya | Administrasi &amp; Data Entry</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --o: #ff5a2c;
+        --p: #ff7eb6;
+        --c: #fff4e6;
+        --pe: #ffd9c2;
+        --b: #2f9fe3;
+        --d: #3a1f14;
+        --y: #ffc233;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 68px;
+      }
+      body {
+        font-family: Poppins, sans-serif;
+        background: var(--c);
+        color: var(--d);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 800;
+      }
+      .script {
+        font-family: Yellowtail, cursive;
+        font-weight: 400;
+        color: var(--p);
+      }
+      .container {
+        position: relative;
+        z-index: 1;
+      }
+      .bi {
+        display: inline-block;
+        line-height: 1;
+        vertical-align: -0.125em;
+      }
+      .bi svg {
+        width: 1em;
+        height: 1em;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sec {
+        padding: 90px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .st {
+        color: var(--o);
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+      }
+      .fl {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        color: var(--c1, var(--p));
+        animation: sp 24s linear infinite;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .navbar {
+        background: rgba(255, 244, 230, 0.93);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 2px 14px rgba(255, 90, 44, 0.12);
+      }
+      .navbar-brand {
+        font-weight: 800;
+        color: var(--o) !important;
+        line-height: 1;
+      }
+      .nav-link {
+        font-weight: 500;
+        color: var(--d) !important;
+        position: relative;
+      }
+      .nav-link:hover {
+        color: var(--o) !important;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 2px;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--p);
+        transform: scaleX(0);
+        transition: 0.25s;
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+      .navbar-toggler {
+        border: 0;
+        color: var(--o);
+      }
+      .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px var(--pe);
+      }
+      .btn-o,
+      .btn-l {
+        display: inline-block;
+        border-radius: 50px;
+        padding: 0.7rem 1.6rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s;
+        margin: 0.3rem 0.4rem 0.3rem 0;
+      }
+      .btn-o {
+        background: var(--o);
+        color: #fff;
+      }
+      .btn-o:hover {
+        background: #e04317;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(255, 90, 44, 0.35);
+      }
+      .btn-l {
+        border: 2px solid var(--o);
+        color: var(--o);
+      }
+      .btn-l:hover {
+        background: var(--pe);
+        transform: translateY(-3px);
+        color: var(--o);
+      }
+      .hero {
+        padding: 120px 0 70px;
+        position: relative;
+        overflow: hidden;
+      }
+      .big {
+        color: var(--o);
+        font-size: clamp(2.2rem, 6vw, 4.3rem);
+        line-height: 1;
+        margin: 1rem 0;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--pe);
+        color: var(--o);
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .ph {
+        position: relative;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .arch {
+        aspect-ratio: 4/5;
+        border-radius: 999px 999px 36px 36px;
+        overflow: hidden;
+        background: linear-gradient(160deg, var(--p), var(--o));
+        box-shadow: 0 20px 40px rgba(255, 90, 44, 0.25);
+      }
+      .arch img,
+      .sq img,
+      .im img,
+      .th img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s;
+      }
+      .arch:hover img,
+      .sq:hover img {
+        transform: scale(1.06);
+      }
+      .spin {
+        position: absolute;
+        left: -26px;
+        bottom: 50px;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: var(--pe);
+        color: var(--o);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-weight: 800;
+        font-size: 0.7rem;
+        line-height: 1.3;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        animation: bob 4s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-10px) rotate(6deg);
+        }
+      }
+      .sq {
+        aspect-ratio: 1/1;
+        border-radius: 36px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--pe), var(--p));
+        box-shadow: 0 18px 36px rgba(255, 90, 44, 0.2);
+        transform: rotate(-2deg);
+        transition: 0.3s;
+      }
+      .sq:hover {
+        transform: rotate(0);
+      }
+      .stat {
+        background: var(--pe);
+        border-radius: 20px;
+        padding: 14px;
+        text-align: center;
+        transition: 0.25s;
+        height: 100%;
+      }
+      .stat:hover {
+        transform: translateY(-6px);
+        background: var(--p);
+        color: #fff;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.8rem;
+        color: var(--o);
+      }
+      .stat:hover b {
+        color: #fff;
+      }
+      .foc {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 8px 0;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .foc:hover {
+        transform: translateX(6px);
+      }
+      .foc i {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--o);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .panel {
+        background: var(--o);
+        border-radius: 36px;
+        padding: clamp(18px, 3vw, 34px);
+        color: #fff;
+      }
+      .sk {
+        background: var(--c);
+        color: var(--d);
+        border-radius: 24px;
+        padding: 22px;
+        height: 100%;
+        transition: 0.3s;
+      }
+      .sk:hover {
+        transform: translateY(-8px) rotate(-1deg);
+        box-shadow: 0 14px 26px rgba(0, 0, 0, 0.2);
+      }
+      .sk i {
+        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--p);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        margin-bottom: 10px;
+        transition: 0.3s;
+      }
+      .sk:hover i {
+        background: var(--o);
+        transform: rotate(360deg);
+      }
+      .sk h6 {
+        color: var(--o);
+      }
+      .sk p {
+        font-size: 0.88rem;
+        margin: 0;
+      }
+      .edu {
+        background: #fff;
+        border-radius: 26px;
+        padding: clamp(18px, 3vw, 32px);
+        height: 100%;
+        box-shadow: 0 6px 18px rgba(255, 90, 44, 0.1);
+      }
+      .edu h5 {
+        color: var(--o);
+      }
+      .yr {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: var(--o);
+        border-bottom: 2px solid var(--pe);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: var(--o);
+        display: block;
+        margin-bottom: 12px;
+      }
+      .dk {
+        background: var(--pe);
+        color: var(--d);
+        border-radius: 18px;
+        padding: 10px 18px;
+        display: inline-block;
+        margin: 6px 6px 0 0;
+        transition: 0.25s;
+      }
+      .dk:hover {
+        transform: scale(1.07);
+      }
+      .dk b {
+        font-size: 1.6rem;
+        display: block;
+        line-height: 1.1;
+        color: var(--o);
+      }
+      .cn h3 {
+        color: var(--o);
+      }
+      .cn hr {
+        border-color: var(--o);
+        opacity: 0.35;
+      }
+      .chip {
+        display: inline-block;
+        background: #fff;
+        color: #1f6fb0;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 6px 14px;
+        border-radius: 50px;
+        margin: 0 6px 8px 0;
+        transition: 0.2s;
+      }
+      .chip:hover {
+        background: var(--y);
+        color: var(--d);
+        transform: translateY(-3px);
+      }
+      .ac {
+        position: relative;
+        background: #fff;
+        color: var(--d);
+        border-radius: 22px;
+        overflow: hidden;
+        cursor: zoom-in;
+        height: 100%;
+        transition: 0.3s;
+      }
+      .ac:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+      }
+      .ac .im {
+        aspect-ratio: 16/10;
+        background: #e9f4fc;
+        overflow: hidden;
+      }
+      .ac:hover img {
+        transform: scale(1.08);
+      }
+      .ac .tx {
+        padding: 14px;
+      }
+      .ac h6 {
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+      .ac small {
+        color: #666;
+      }
+      .bd {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        background: var(--y);
+        color: var(--d);
+        font-weight: 600;
+        font-size: 0.78rem;
+        padding: 4px 12px;
+        border-radius: 50px;
+      }
+      .tlw {
+        position: relative;
+        padding-left: 30px;
+      }
+      .tlw::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 6px;
+        bottom: 6px;
+        width: 4px;
+        border-radius: 4px;
+        background: var(--pe);
+      }
+      .ex {
+        position: relative;
+        background: #fff;
+        border-radius: 26px;
+        padding: 24px;
+        margin-bottom: 24px;
+        transition: 0.3s;
+        box-shadow: 0 6px 18px rgba(255, 90, 44, 0.1);
+      }
+      .ex:hover {
+        transform: translateX(8px);
+        box-shadow: 0 12px 26px rgba(255, 90, 44, 0.22);
+      }
+      .ex::before {
+        content: "";
+        position: absolute;
+        left: -30px;
+        top: 30px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--o);
+        border: 4px solid var(--c);
+      }
+      .ex ul {
+        padding-left: 1.1rem;
+        margin: 10px 0 0;
+        font-size: 0.92rem;
+      }
+      .ex li {
+        margin-bottom: 4px;
+      }
+      .dt {
+        background: var(--p);
+        color: #fff;
+        border-radius: 50px;
+        padding: 3px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .pc {
+        background: var(--c);
+        color: var(--d);
+        border-radius: 24px;
+        overflow: hidden;
+        cursor: pointer;
+        height: 100%;
+        transition: 0.3s;
+        position: relative;
+      }
+      .pc:hover {
+        transform: translateY(-8px) rotate(-1deg);
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.25);
+      }
+      .th {
+        aspect-ratio: 4/3;
+        background: linear-gradient(135deg, var(--pe), var(--p));
+        overflow: hidden;
+      }
+      .pc:hover img {
+        transform: scale(1.08);
+      }
+      .pc .tx {
+        padding: 16px 62px 18px 16px;
+      }
+      .pc small {
+        color: var(--o);
+        font-weight: 600;
+      }
+      .pc h6 {
+        margin: 4px 0 0;
+        font-size: 1rem;
+      }
+      .go {
+        position: absolute;
+        right: 14px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--o);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        transition: 0.3s;
+      }
+      .pc:hover .go {
+        transform: rotate(45deg);
+        background: var(--p);
+      }
+      #detail {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: var(--c);
+        overflow: auto;
+        display: none;
+      }
+      #detail.show {
+        display: block;
+        animation: fi 0.35s;
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+      }
+      .back {
+        border: 0;
+        background: var(--o);
+        color: #fff;
+        border-radius: 50px;
+        padding: 0.6rem 1.3rem;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+      .back:hover {
+        background: var(--p);
+        transform: translateX(-4px);
+      }
+      .box {
+        background: #fff;
+        border-radius: 24px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 6px 18px rgba(255, 90, 44, 0.1);
+      }
+      .box h5 {
+        color: var(--o);
+      }
+      .car {
+        position: relative;
+        height: clamp(190px, 42vw, 400px);
+        touch-action: pan-y;
+        user-select: none;
+        overflow: hidden;
+        margin: 22px 0;
+      }
+      .sl {
+        position: absolute;
+        top: 0;
+        left: 15%;
+        width: 70%;
+        height: 100%;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--pe), var(--p));
+        transition:
+          transform 0.5s,
+          opacity 0.5s;
+        opacity: 0;
+        transform: scale(0.8);
+        cursor: zoom-in;
+      }
+      .sl img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .sl.a {
+        opacity: 1;
+        transform: none;
+        z-index: 2;
+      }
+      .sl.l {
+        opacity: 0.55;
+        transform: translateX(-92%) scale(0.82);
+        z-index: 1;
+        cursor: pointer;
+      }
+      .sl.r {
+        opacity: 0.55;
+        transform: translateX(92%) scale(0.82);
+        z-index: 1;
+        cursor: pointer;
+      }
+      .nv {
+        position: absolute;
+        top: 50%;
+        z-index: 3;
+        width: 42px;
+        height: 42px;
+        margin-top: -21px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--o);
+        font-size: 1.3rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: 0.2s;
+      }
+      .nv:hover {
+        background: var(--o);
+        color: #fff;
+      }
+      .cn {
+        background: var(--pe);
+        border-radius: 36px;
+        padding: clamp(20px, 4vw, 40px);
+      }
+      .ci {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 10px 0;
+        color: var(--d);
+        text-decoration: none;
+        word-break: break-word;
+        transition: 0.2s;
+      }
+      a.ci:hover {
+        transform: translateX(6px);
+        color: var(--o);
+      }
+      .ci i {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--o);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      #lbx {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        background: rgba(30, 15, 10, 0.88);
+        display: none;
+        place-items: center;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+      #lbx.show {
+        display: grid;
+      }
+      #lbx img {
+        max-width: 100%;
+        max-height: 92vh;
+        border-radius: 14px;
+        background: #fff;
+      }
+      footer {
+        background: var(--d);
+        color: var(--pe);
+        text-align: center;
+        padding: 22px;
+        font-size: 0.9rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#top" id="brand"></a>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nm"
+          aria-label="Menu"
+        >
+          <i class="bi bi-list fs-1"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="nm">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang Saya</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#keterampilan">Keterampilan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pendidikan">Pendidikan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pengalaman">Pengalaman</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projek">Projek</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak Saya</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div
+        class="blob"
+        style="
+          width: 520px;
+          height: 520px;
+          background: var(--pe);
+          right: -160px;
+          top: -120px;
+        "
+      ></div>
+      <i class="fl" style="width: 90px; left: 3%; top: 20%"></i
+      ><i
+        class="fl"
+        style="width: 50px; --c1: var(--o); left: 46%; top: 14%"
+      ></i
+      ><i
+        class="fl"
+        style="width: 70px; --c1: var(--y); right: 6%; bottom: 6%"
+      ></i>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <span class="pill">Selamat datang di</span>
+            <h1 class="big">
+              Portofolio Administrasi &amp; Data Entry
+              <span class="script d-block" style="font-size: 1.1em"
+                >Rapi, teliti, tepat waktu</span
+              >
+            </h1>
+            <p class="col-md-9">
+              Lulusan S1 Pendidikan Teknik Informatika <br />
+              Universitas Negeri Malang <br />Suka merekap, merapikan,
+              menganalisis dan melaporkan data dengan rapi.
+            </p>
+            <a class="btn-o" href="#projek">Lihat Projek Saya</a
+            ><a class="btn-l" href="#tentang">Tentang Saya</a>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div class="ph">
+              <div class="arch">
+                <img
+                  src="cover.jpg"
+                  alt="Foto sampul"
+                  onerror="this.remove()"
+                />
+              </div>
+              <div class="spin">Halo!<br />Saya<br />Lidya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="tentang" class="sec">
+      <i
+        class="fl"
+        style="width: 110px; --c1: var(--pe); right: -30px; top: 30px"
+      ></i>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-5">
+            <div class="sq">
+              <img
+                src="tentang_saya.jpg"
+                alt="Foto saya"
+                onerror="this.remove()"
+              />
+            </div>
+          </div>
+          <div class="col-md-7">
+            <h2 class="st">Halo, saya <span id="nm1"></span></h2>
+            <h5 class="mb-3">Admin, Data Entry &amp; Pengolahan Data</h5>
+            <p>
+              Saya adalah lulusan S1 Pendidikan Teknik Informatika Universitas
+              Negeri Malang. Saya terbiasa bekerja dengan data: merekap,
+              merapikan, menganalisis dan menyajikan data menjadi laporan yang
+              mudah dipahami. Pengalaman saya mencakup rekap nilai siswa,
+              penyusunan dokumen resmi massal, pencatatan dan penagihan
+              penggunaan air warga, serta pengolahan data penelitian.
+            </p>
+            <p>
+              Saya rapi, teliti, disiplin terhadap tenggat, dan nyaman bekerja
+              mandiri maupun dalam tim. Saya senang mengotomatiskan pekerjaan
+              administrasi yang berulang agar hasilnya cepat, konsisten, dan
+              minim kesalahan.
+            </p>
+            <div class="row g-3 my-3">
+              <div class="col-6 col-lg-3">
+                <div class="stat"><b>3,87</b>IPK</div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="stat"><b>4</b>Projek</div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="stat"><b>4</b>Penghargaan</div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="stat"><b>5</b>Sertifikat</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="foc">
+                  <i class="bi bi-keyboard"></i>Data entry &amp; pencatatan
+                </div>
+                <div class="foc">
+                  <i class="bi bi-stars"></i>Pembersihan data
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="foc">
+                  <i class="bi bi-table"></i>Rekap &amp; pelaporan
+                </div>
+                <div class="foc">
+                  <i class="bi bi-envelope-paper"></i>Otomasi dokumen
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keterampilan" class="sec" style="padding-top: 20px">
+      <i
+        class="fl"
+        style="width: 80px; --c1: var(--o); left: -20px; top: 60px"
+      ></i>
+      <div class="container">
+        <div class="panel">
+          <h2 class="mb-4">Keterampilan</h2>
+          <div class="row g-3" id="skl"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendidikan" class="sec">
+      <i
+        class="fl"
+        style="width: 130px; --c1: var(--pe); right: -30px; top: 20px"
+      ></i
+      ><i
+        class="fl"
+        style="
+          width: 90px;
+          --c1: var(--y);
+          opacity: 0.5;
+          left: -25px;
+          bottom: 40px;
+        "
+      ></i>
+      <div class="container">
+        <h2 class="st mb-4">Pendidikan</h2>
+        <div class="row g-4 mb-4">
+          <div class="col-12">
+            <div class="edu">
+              <div class="row">
+                <div class="col-4">
+                  <div class="yr">2019-2022</div>
+                  <span class="dot" style="background: var(--p)"></span>
+                  <h5>SMAN 1 TUMPANG</h5>
+                  <small>Matematika dan Ilmu Pengetahuan Alam</small>
+                </div>
+                <div class="col-8">
+                  <div class="yr">2022 – 2026</div>
+                  <span class="dot"></span>
+                  <h5>UNIVERSITAS NEGERI MALANG</h5>
+                  <small
+                    >S1 Pendidikan Teknik Informatika<br />Departemen Teknik
+                    Elektro dan Informatika<br />Fakultas Teknik</small
+                  >
+                  <div class="mt-3">
+                    <span class="dk"><b>3,87</b>IPK / 4,00</span
+                    ><span class="dk"
+                      ><b>Skripsi</b>Pengaruh gamifikasi terhadap motivasi &amp;
+                      minat belajar siswa</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cn mb-4">
+          <div class="d-flex flex-wrap justify-content-between">
+            <h3>Penghargaan</h3>
+            <small class="align-self-end">Juara lomba dan finalis</small>
+          </div>
+          <hr />
+          <div
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"
+            id="awl"
+          ></div>
+        </div>
+        <div class="cn">
+          <div class="d-flex flex-wrap justify-content-between">
+            <h3>Sertifikat</h3>
+            <small class="align-self-end"
+              >Bahasa dan pelatihan analitik data</small
+            >
+          </div>
+          <hr />
+          <div
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3"
+            id="crl"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pengalaman" class="sec">
+      <i class="fl" style="width: 100px; right: -25px; top: 40px"></i>
+      <div class="container">
+        <h2 class="st mb-4">Pengalaman</h2>
+        <div class="tlw col-lg-10" id="exl"></div>
+      </div>
+    </section>
+
+    <section id="projek" class="sec" style="padding-top: 20px">
+      <i
+        class="fl"
+        style="width: 70px; --c1: var(--y); left: -14px; top: 30px"
+      ></i>
+      <div class="container">
+        <div class="panel">
+          <div
+            class="d-flex flex-wrap justify-content-between align-items-end mb-4"
+          >
+            <h2 class="mb-0">Projek Pilihan</h2>
+            <small>Klik kartu untuk melihat rincian</small>
+          </div>
+          <div
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"
+            id="pjl"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="sec">
+      <i
+        class="fl"
+        style="width: 90px; --c1: var(--o); left: -20px; top: 40px"
+      ></i>
+      <div class="container">
+        <div class="cn">
+          <div class="row align-items-center g-4">
+            <div class="col-md-5">
+              <div class="sq" style="transform: rotate(2deg)">
+                <img
+                  src="kontak_saya.jpg"
+                  alt="Foto kontak"
+                  onerror="this.remove()"
+                />
+              </div>
+            </div>
+            <div class="col-md-7">
+              <h2 class="st">Mari berkolaborasi</h2>
+              <p class="script fs-2 mb-2">terima kasih sudah berkunjung</p>
+              <p>
+                Saya terbuka untuk peluang di bidang administrasi dan data
+                entry. Silakan hubungi saya melalui:
+              </p>
+              <div id="cl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>© Portofolio <span id="nm2"></span></footer>
+
+    <div id="detail"></div>
+    <div id="lbx"><img alt="" /></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // ISI DATA KONTAK DI SINI
+      const C = {
+        nama: "Maulidya Alfia Rohmah",
+        tel: "wa.me/6281553537767",
+        email: "lidyalfia@gmail.com",
+        li: "https://www.linkedin.com/in/maulidya-alfia-rohmah-8a751427a/",
+        alamat: "Malang, Jawa Timur, Indonesia",
+        drive: "https://lidyas-data-analyst-portfolio.vercel.app/",
+      };
+      const $ = (s) => document.querySelector(s),
+        I = (f) =>
+          `<img src="${f}" alt="" loading="lazy" onerror="this.remove()">`;
+      const IC = {
+        list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        keyboard:
+          '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+        stars:
+          '<path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M19 14l.7 1.8 1.8.7-1.8.7L19 19l-.7-1.8-1.8-.7 1.8-.7z"/>',
+        table:
+          '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+        "envelope-paper":
+          '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+        "pc-display":
+          '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+        "person-check":
+          '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 11l2 2 4-4"/>',
+        "arrow-up-right": '<path d="M7 17L17 7M8 7h9v9"/>',
+        "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+        telephone:
+          '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+        envelope:
+          '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+        linkedin:
+          '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+        "geo-alt":
+          '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+        "folder2-open":
+          '<path d="M6 14l1.5-2.9A2 2 0 0 1 9.3 10H20a2 2 0 0 1 1.9 2.6l-1.6 6A2 2 0 0 1 18.4 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/>',
+      };
+      // ikon inline SVG (tanpa CDN): <i class="bi bi-nama"></i> otomatis diisi
+      const ics = () =>
+        document.querySelectorAll("i.bi:empty").forEach((e) => {
+          const n = [...e.classList].find((c) => c.startsWith("bi-"));
+          if (n && IC[n.slice(3)])
+            e.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n.slice(3)]}</svg>`;
+        });
+      ics();
+      new MutationObserver(ics).observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+      const SK = [
+        [
+          "bi-keyboard",
+          "Administrasi & Data Entry",
+          "Pencatatan dan verifikasi data, pengarsipan dokumen digital, penyusunan laporan berkala.",
+        ],
+        [
+          "bi-stars",
+          "Pembersihan Data",
+          "Menangani data kosong, format tidak seragam, dan duplikat; validasi dan cek konsistensi.",
+        ],
+        [
+          "bi-table",
+          "Rekap & Pelaporan",
+          "Statistik deskriptif, XLOOKUP, Pivot Table, grafik, dan analisis data.",
+        ],
+        [
+          "bi-envelope-paper",
+          "Otomasi Dokumen",
+          "Surat resmi, invoice, dan laporan massal dengan Mail Merge dan template.",
+        ],
+        [
+          "bi-pc-display",
+          "Perangkat",
+          "Excel, Word, Google Spreadsheet/Docs/Drive, Power BI, Tableau, MySQL.",
+        ],
+        [
+          "bi-person-check",
+          "Keterampilan Pendukung",
+          "Rapi, teliti, disiplin tenggat, komunikatif, kerja mandiri dan jarak jauh.",
+        ],
+      ];
+      const AW = [
+        [
+          "fesmaro.jpeg",
+          "Juara 2",
+          "Lomba Karya Tulis Ilmiah TIK (KTI TIK)",
+          "Festival Mahasiswa Teknik Elektro (FESMARO) 2024, Fakultas Teknik, Universitas Negeri Malang",
+        ],
+        [
+          "gjm.jpeg",
+          "Juara 2",
+          "Lomba Esai Nasional",
+          "Gebyar Jurnalis Muda (GJM) 2024, Universitas Siliwangi",
+        ],
+        [
+          "fast.jpeg",
+          "Finalis",
+          "Lomba Esai",
+          "Festival Agri-Science Technology (FAST) 2024, Universitas Sebelas Maret",
+        ],
+        [
+          "uiux.png",
+          "Finalis",
+          "Lomba Desain UI/UX Nasional",
+          "Universitas Nahdlatul Ulama Surabaya 2025",
+        ],
+      ];
+      const CR = [
+        [
+          "ukbing.jpg",
+          "2022",
+          "English Proficiency Test (EPT)",
+          "Universitas Negeri Malang · Skor 454",
+        ],
+        ["cisco.jpeg", "2024", "IT Essentials", "Cisco Networking Academy"],
+        [
+          "hacktiv.jpg",
+          "Kursus",
+          "AI Agent for Data Analysis",
+          "IBM SkillsBuild, Hacktiv8",
+        ],
+        [
+          "specialskill.jpg",
+          "Bootcamp",
+          "Data Analyst Bootcamp",
+          "SpecialSkill",
+        ],
+        ["revou.jpg", "Mini Course", "Intro to Data Analytics", "RevoU"],
+      ];
+      const EX = [
+        [
+          "2025",
+          "Asisten Mengajar & Pendukung Administrasi",
+          "SMK Negeri 8 Malang",
+          [
+            "Mengampu Flutter dan Basis Data (MySQL) di kelas XI RPL selama satu semester dan merekap nilai seluruh siswa yang diampu.",
+            "Membantu Humas merekap nilai siswa kelas X di bawah KKM (4 jurusan, 12 kelas).",
+            "Menyusun Surat Keterangan Lulus kelas XII dan XIII serta Skill Passport bagi siswa yang telah menjalankan PKL dengan Excel dan Word (Mail Merge).",
+            "Menyusun jurnal kegiatan harian dan melaporkannya kepada pembina.",
+          ],
+        ],
+        [
+          "2023 – sekarang",
+          "Petugas Administrasi Pencatatan Penggunaan Air",
+          "Perumahan Nawara Residence",
+          [
+            "Mencatat pemakaian air setiap rumah tiap bulan dan merekapnya.",
+            "Menghitung pemakaian (m³) dan tagihan per warga, lalu menyampaikannya kepada warga.",
+            "Menindaklanjuti keluhan atau pertanyaan terkait tagihan.",
+          ],
+        ],
+        [
+          "2024",
+          "Freelance Paraphrasing Specialist",
+          "Manuru.id",
+          [
+            "Menyunting naskah klien untuk menurunkan tingkat plagiasi sesuai target tanpa mengubah makna.",
+            "Riset untuk menjaga akurasi materi akademik.",
+            "Berkoordinasi dengan tim untuk revisi dan menyelesaikan pekerjaan sesuai tenggat ketat secara jarak jauh.",
+          ],
+        ],
+      ];
+      const PJ = [
+        {
+          t: "Rekapitulasi Nilai Siswa di Bawah KKM",
+          g: "Rekap & Analisis Data",
+          l: "Divisi Humas SMKN 8 Malang membutuhkan daftar siswa kelas X yang nilainya di bawah KKM agar dapat ditindaklanjuti.",
+          j: [
+            "Menggabungkan data nilai dari 4 jurusan dan 12 kelas.",
+            "Menyaring siswa di bawah KKM per mata pelajaran.",
+            "Menyusun rekap per jurusan dan kelas.",
+          ],
+          a: ["Excel", "Rumus & filter", "Conditional Formatting"],
+          h: "Daftar siswa yang rapi dan siap dipakai Humas untuk tindak lanjut.",
+        },
+        {
+          t: "Otomasi Surat Keterangan Lulus & Skill Pasport Massal",
+          g: "Otomasi Dokumen",
+          l: "Surat Keterangan Lulus dan Skill Pasport harus dibuat untuk banyak siswa dengan format seragam dan data yang akurat.",
+          j: [
+            "Menyiapkan data induk siswa di Excel.",
+            "Merancang template surat di Word.",
+            "Menghasilkan surat massal dengan Mail Merge.",
+          ],
+          a: ["Excel", "Word", "Mail Merge"],
+          h: "Surat tersusun seragam, lebih cepat dibuat, dan minim salah ketik dibanding pengetikan satu per satu.",
+        },
+        {
+          t: "Pengolahan Data Pretest–Posttest Penelitian",
+          g: "Data Entry, Pengolahan & Analisis Data",
+          l: "Skripsi saya meneliti pengaruh media pembelajaran gamifikasi MissionQL terhadap motivasi dan minat belajar siswa, sehingga data hasil tes tulis harus dimasukkan dengan akurat.",
+          j: [
+            "Mengoreksi lembar jawaban pretest dan posttest satu per satu.",
+            "Menginput dan merapikan data di Excel.",
+            "Menyiapkan dataset untuk dianalisis.",
+          ],
+          a: ["Excel", "Statistik deskriptif"],
+          h: "Dataset penelitian yang bersih dan siap dianalisis lebih lanjut menggunakan SPSS.",
+        },
+        {
+          t: "Rekapitulasi dan Penagihan Penggunaan Air Warga",
+          g: "Pencatatan & Pelaporan",
+          l: "Pemakaian air warga Nawara Residence harus dicatat dan ditagihkan setiap bulan secara akurat.",
+          j: [
+            "Mencatat meter awal dan meter akhir tiap rumah.",
+            "Menghitung pemakaian dan tagihan dengan rumus otomatis.",
+            "Menyampaikan hasil ke warga dan menangani keluhan.",
+          ],
+          a: ["Spreadsheet"],
+          h: "Rekap bulanan yang konsisten dan mudah dicek ulang saat ada keluhan.",
+        },
+      ];
+      const FL = `<svg viewBox="-50 -50 100 100" fill="currentColor">${[...Array(8)].map((_, i) => `<ellipse cy="-27" rx="11" ry="22" transform="rotate(${i * 45})"/>`).join("")}<circle r="9" fill="#fff4e6"/></svg>`;
+      document.querySelectorAll(".fl").forEach((e) => (e.innerHTML = FL));
+      $("#brand").innerHTML =
+        'Portofolio <span class="script fs-4">Lidya</span>';
+      $("#nm1").textContent = $("#nm2").textContent = C.nama;
+      $("#skl").innerHTML = SK.map(
+        (s) =>
+          `<div class="col-sm-6 col-lg-4"><div class="sk"><i class="bi ${s[0]}"></i><h6>${s[1]}</h6><p>${s[2]}</p></div></div>`,
+      ).join("");
+      const card = (a) =>
+        `<div class="col"><div class="ac" onclick="showLb('${a[0]}')"><span class="bd">${a[1]}</span><div class="im">${I(a[0])}</div><div class="tx"><h6>${a[2]}</h6><small>${a[3]}</small></div></div></div>`;
+      $("#awl").innerHTML = AW.map(card).join("");
+      $("#crl").innerHTML = CR.map(card).join("");
+      $("#exl").innerHTML = EX.map(
+        (e) =>
+          `<div class="ex"><span class="dt">${e[0]}</span><h5 class="mt-2 mb-0">${e[1]}</h5><div class="script fs-4">${e[2]}</div><ul>${e[3].map((x) => `<li>${x}</li>`).join("")}</ul></div>`,
+      ).join("");
+      $("#pjl").innerHTML = PJ.map(
+        (p, k) =>
+          `<div class="col"><div class="pc" onclick="location.hash='#projek-${k + 1}'"><div class="th">${I(`projek${k + 1}-1.png`)}</div><div class="tx"><small>${p.g}</small><h6>${p.t}</h6></div><span class="go"><i class="bi bi-arrow-up-right"></i></span></div></div>`,
+      ).join("");
+      const L = [
+        ["bi-telephone", "081553537767", C.tel],
+        ["bi-envelope", C.email, "mailto:" + C.email],
+        ["bi-linkedin", "Maulidya Alfia Rohmah", C.li],
+        ["bi-geo-alt", C.alamat],
+        ["bi-folder2-open", "Lihat portofolio lainnya disini", C.drive],
+      ];
+      $("#cl").innerHTML = L.map((x) => {
+        const ok = x[2] && !/^\[|:\[/.test(x[2]);
+        return `<${ok ? `a href="${x[2]}" target="_blank" rel="noopener"` : "div"} class="ci"><i class="bi ${x[0]}"></i><span>${x[1]}</span></${ok ? "a" : "div"}>`;
+      }).join("");
+      document.querySelectorAll(".nav-link").forEach(
+        (a) =>
+          (a.onclick = () =>
+            bootstrap.Collapse.getOrCreateInstance("#nm", {
+              toggle: false,
+            }).hide()),
+      );
+      // lightbox
+      const LB = $("#lbx");
+      function showLb(s) {
+        LB.querySelector("img").src = s;
+        LB.classList.add("show");
+      }
+      LB.onclick = () => LB.classList.remove("show");
+      // carousel peeking + looping
+      function car(el, src) {
+        let i = 0,
+          x0 = 0;
+        const n = src.length;
+        el.innerHTML =
+          src.map((s) => `<div class="sl">${I(s)}</div>`).join("") +
+          '<button class="nv" style="left:6px" aria-label="Sebelumnya">‹</button><button class="nv" style="right:6px" aria-label="Berikutnya">›</button>';
+        const S = [...el.querySelectorAll(".sl")],
+          B = el.querySelectorAll(".nv");
+        const up = () =>
+          S.forEach(
+            (s, k) =>
+              (s.className =
+                "sl " +
+                (k == i
+                  ? "a"
+                  : k == (i + 1) % n
+                    ? "r"
+                    : k == (i - 1 + n) % n
+                      ? "l"
+                      : "")),
+          );
+        const go = (d) => {
+          i = (i + d + n) % n;
+          up();
+        };
+        up();
+        B[0].onclick = () => go(-1);
+        B[1].onclick = () => go(1);
+        el.onpointerdown = (e) => (x0 = e.clientX);
+        el.onpointerup = (e) => {
+          if (e.target.closest(".nv")) return;
+          const dx = e.clientX - x0;
+          if (Math.abs(dx) > 40) return go(dx < 0 ? 1 : -1);
+          const t = e.target.closest(".sl");
+          if (!t) return;
+          const k = S.indexOf(t);
+          k == i ? showLb(src[k]) : go(k == (i + 1) % n ? 1 : -1);
+        };
+      }
+      // halaman rincian projek
+      const D = $("#detail");
+      function openP(k) {
+        const p = PJ[k];
+        D.innerHTML = `<div class="container py-4"><button class="back" onclick="location.hash='#projek'"><i class="bi bi-arrow-left"></i> Kembali ke Projek</button>
+<div class="mt-4"><span class="dt">${p.g}</span><h2 class="st mt-2">${p.t}</h2></div><div class="car"></div>
+<div class="row g-3 pb-5"><div class="col-lg-6"><div class="box"><h5>Latar Belakang</h5><p class="mb-0">${p.l}</p></div></div>
+<div class="col-lg-6"><div class="box"><h5>Yang Saya Kerjakan</h5><ul class="mb-0">${p.j.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>
+<div class="col-lg-6"><div class="box"><h5>Alat yang Digunakan</h5>${p.a.map((x) => `<span class="chip" style="background:var(--pe);color:var(--o)">${x}</span>`).join("")}</div></div>
+<div class="col-lg-6"><div class="box"><h5>Hasil</h5><p class="mb-0">${p.h}</p></div></div></div></div>`;
+        car(
+          D.querySelector(".car"),
+          [1, 2, 3].map((n) => `projek${k + 1}-${n}.png`),
+        );
+        D.classList.add("show");
+        D.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+      function closeP() {
+        D.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+      function route() {
+        const m = location.hash.match(/^#projek-([1-4])$/);
+        m ? openP(m[1] - 1) : closeP();
+      }
+      addEventListener("hashchange", route);
+      route();
+      addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        LB.classList.contains("show")
+          ? LB.classList.remove("show")
+          : D.classList.contains("show") && (location.hash = "#projek");
+      });
+      // geser ke kanan di halaman rincian = kembali ke projek
+      let t0;
+      D.addEventListener("touchstart", (e) => (t0 = e.touches[0]));
+      D.addEventListener("touchend", (e) => {
+        if (e.target.closest(".car") || !t0) return;
+        const t = e.changedTouches[0];
+        if (
+          t.clientX - t0.clientX > 90 &&
+          Math.abs(t.clientY - t0.clientY) < 60
+        )
+          location.hash = "#projek";
+      });
+    </script>
+  </body>
+</html>
