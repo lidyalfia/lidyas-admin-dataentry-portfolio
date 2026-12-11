@@ -16,7 +16,7 @@
       :root {
         --o: #ff5a2c;
         --p: #ff7eb6;
-        --c: #fff4e6;
+        --c: #fff7f1;
         --pe: #ffd9c2;
         --b: #2f9fe3;
         --d: #3a1f14;
@@ -708,6 +708,32 @@
           transition: none !important;
         }
       }
+      /* transisi saat scroll */
+.rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.rv-l {
+  transform: translateX(-40px);
+}
+.rv-r {
+  transform: translateX(40px);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* menu navbar yang sedang aktif */
+.nav-link.active {
+  color: var(--o) !important;
+}
+.nav-link.active::after {
+  transform: scaleX(1);
+}
     </style>
   </head>
   <body>
@@ -1383,6 +1409,71 @@
         )
           location.hash = "#projek";
       });
+      // transisi muncul saat scroll
+if ("IntersectionObserver" in window) {
+  const groups = new Map();
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        el.classList.add("in");
+        // setelah selesai, kembalikan ke gaya asli supaya efek hover tetap normal
+        setTimeout(
+          () => {
+            el.classList.remove("rv", "rv-l", "rv-r", "in");
+            el.style.transitionDelay = "";
+          },
+          1000 + parseFloat(el.style.transitionDelay || 0) * 1000,
+        );
+      }),
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+  );
+  const add = (sel, dir) =>
+    document.querySelectorAll(sel).forEach((el) => {
+      const g = el.closest(".row") || el.parentElement,
+        n = groups.get(g) || 0;
+      groups.set(g, n + 1);
+      el.classList.add("rv");
+      if (dir) el.classList.add(dir);
+      el.style.transitionDelay = Math.min(n, 5) * 0.1 + "s";
+      io.observe(el);
+    });
+  add(".sec > .container > h2.st");
+  add("#tentang .row > .col-md-5", "rv-l");
+  add("#tentang .row > .col-md-7", "rv-r");
+  add(".sk");
+  add(".edu");
+  add(".cn");
+  add(".ex", "rv-l");
+  add(".pc");
+}
+
+// menu navbar menyala sesuai bagian yang sedang dilihat
+const secs = [
+    "tentang",
+    "keterampilan",
+    "pendidikan",
+    "pengalaman",
+    "projek",
+    "kontak",
+  ].map((id) => document.getElementById(id)),
+  navs = [...document.querySelectorAll(".nav-link")];
+const spy = () => {
+  let cur = null;
+  secs.forEach((s) => {
+    if (s.getBoundingClientRect().top <= innerHeight * 0.35) cur = s.id;
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+    cur = "kontak";
+  navs.forEach((a) =>
+    a.classList.toggle("active", a.getAttribute("href") === "#" + cur),
+  );
+};
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", spy);
+spy();
     </script>
   </body>
 </html>
