@@ -862,7 +862,7 @@
                   <i class="bi bi-table"></i>Rekap &amp; pelaporan
                 </div>
                 <div class="foc">
-                  <i class="bi bi-envelope-paper"></i>Otomasi dokumen
+                  <i class="bi bi-envelope-paper"></i>Otomatisasi dokumen
                 </div>
               </div>
             </div>
@@ -1093,7 +1093,7 @@
         ],
         [
           "bi-envelope-paper",
-          "Otomasi Dokumen",
+          "Otomatisasi Dokumen",
           "Surat resmi, invoice, dan laporan massal dengan Mail Merge dan template.",
         ],
         [
@@ -1172,7 +1172,7 @@
           "Petugas Administrasi Pencatatan Penggunaan Air",
           "Perumahan Nawara Residence",
           [
-            "Mencatat pemakaian air setiap rumah tiap bulan dan merekapnya.",
+            "Mengelola pencatatan, perhitungan, dan rekap tagihan air 11 rumah setiap bulan menggunakan rumus otomatis dan aplikasi berbasis Sheets dan Apps Script.",
             "Menghitung pemakaian (m³) dan tagihan per warga, lalu menyampaikannya kepada warga.",
             "Menindaklanjuti keluhan atau pertanyaan terkait tagihan.",
           ],
@@ -1202,8 +1202,8 @@
           h: "Daftar siswa yang rapi dan siap dipakai Humas untuk tindak lanjut.",
         },
         {
-          t: "Otomasi Surat Keterangan Lulus & Skill Pasport Massal",
-          g: "Otomasi Dokumen",
+          t: "Otomatisasi Surat Keterangan Lulus & Skill Pasport Massal",
+          g: "Otomatisasi Dokumen",
           l: "Surat Keterangan Lulus dan Skill Pasport harus dibuat untuk banyak siswa dengan format seragam dan data yang akurat.",
           j: [
             "Menyiapkan data induk siswa di Excel.",
@@ -1226,16 +1226,18 @@
           h: "Dataset penelitian yang bersih dan siap dianalisis lebih lanjut menggunakan SPSS.",
         },
         {
-          t: "Rekapitulasi dan Penagihan Penggunaan Air Warga",
-          g: "Pencatatan & Pelaporan",
-          l: "Pemakaian air warga Nawara Residence harus dicatat dan ditagihkan setiap bulan secara akurat.",
+          t: "Otomatisasi Rekapitulasi dan Penagihan Penggunaan Air Warga",
+          g: "Otomatisasi, Pencatatan & Pelaporan",
+          l: "Pemakaian air warga Nawara Residence harus dicatat dan ditagihkan setiap bulan secara akurat. Namun metode pencatatan manual memakan waktu yang lama",
           j: [
+            "Merancang aplikasi pencatatan sederhana menggunakan Apps Script",
             "Mencatat meter awal dan meter akhir tiap rumah.",
             "Menghitung pemakaian dan tagihan dengan rumus otomatis.",
+            "Melakukan pencatatan pembayaran oleh warga",
             "Menyampaikan hasil ke warga dan menangani keluhan.",
           ],
-          a: ["Spreadsheet"],
-          h: "Rekap bulanan yang konsisten dan mudah dicek ulang saat ada keluhan.",
+          a: ["Spreadsheet"]["Apps Script"]["Google Server"],
+          h: "Rekap bulanan yang efisien dan mudah dicek ulang saat ada keluhan.",
         },
       ];
       const FL = `<svg viewBox="-50 -50 100 100" fill="currentColor">${[...Array(8)].map((_, i) => `<ellipse cy="-27" rx="11" ry="22" transform="rotate(${i * 45})"/>`).join("")}<circle r="9" fill="#fff4e6"/></svg>`;
